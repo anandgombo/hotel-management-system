@@ -2,7 +2,7 @@
 
 Rooms, guests and bookings with the stay total worked out automatically.
 
-**Live demo:** https://hotel-management-system.onrender.com
+**Live demo:** https://hotel-management-system-3c6z.onrender.com
 **Repository:** https://github.com/anandgombo/hotel-management-system
 
 ## Demo login
@@ -57,7 +57,7 @@ collects static files, migrates and seeds the demo data. The start command runs 
 `$PORT`. Health check: `/healthz/`.
 
 Environment variables (set at service creation): `DEBUG=False`, `SECRET_KEY` (random),
-`ALLOWED_HOSTS` (hotel-management-system.onrender.com), `PYTHON_VERSION=3.12.10`.
+`ALLOWED_HOSTS` (.onrender.com), `PYTHON_VERSION=3.12.10`.
 
 ## Project structure
 

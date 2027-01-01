@@ -3,7 +3,7 @@ services:
     name: hotel-management-system
     runtime: python
     plan: free
-    region: oregon
+    region: singapore
     branch: main
     autoDeploy: yes
     buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput && python manage.py migrate --noinput && python manage.py seed_demo
@@ -15,6 +15,6 @@ services:
       - key: DEBUG
         value: "False"
       - key: ALLOWED_HOSTS
-        value: "hotel-management-system.onrender.com"
+        value: ".onrender.com"
       - key: SECRET_KEY
         generateValue: true
