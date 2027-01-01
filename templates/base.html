@@ -1,0 +1,29 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ app_title }}{% endblock %}</title>
+  <meta name="description" content="{{ app_tagline }}">
+  <link rel="stylesheet" href="{% static 'css/main.css' %}">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="{% url 'dashboard' %}"><span class="brand-mark" aria-hidden="true"></span>{{ app_title }}</a>
+  {% if user.is_authenticated %}
+  <nav class="nav" aria-label="Modules">
+    {% for e in nav_entities %}<a href="{% url e.slug|add:'-list' %}">{{ e.plural }}</a>{% endfor %}
+  </nav>
+  <div class="account">
+    <span class="who">{{ user.get_username }}</span>
+    <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="btn btn-ghost" type="submit">Log out</button></form>
+  </div>
+  {% endif %}
+</header>
+<main id="main" class="page">
+  {% if messages %}<ul class="messages" role="status">{% for m in messages %}<li>{{ m }}</li>{% endfor %}</ul>{% endif %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

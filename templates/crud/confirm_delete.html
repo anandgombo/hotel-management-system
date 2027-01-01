@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Delete {{ ent.label }} · {{ app_title }}{% endblock %}
+{% block content %}
+<div class="page-head"><div><p class="eyebrow">{{ ent.plural }}</p><h1>Delete {{ ent.label|lower }}?</h1></div></div>
+<form method="post" class="card form-card">{% csrf_token %}
+  <p>This permanently removes <strong>{{ object }}</strong>. This demo record cannot be restored afterwards.</p>
+  <div class="form-actions"><button class="btn btn-danger" type="submit">Delete</button><a class="btn btn-ghost" href="{% url ent.slug|add:'-list' %}">Cancel</a></div>
+</form>
+{% endblock %}

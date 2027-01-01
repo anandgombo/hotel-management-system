@@ -1,0 +1,11 @@
+<section class="panel">
+  <div class="panel-head"><h2>Upcoming check-ins</h2><a class="btn btn-ghost" href="{% url 'bookings-list' %}">All bookings</a></div>
+  {% if arrivals %}
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Guest</th><th scope="col">Room</th><th scope="col">Check-in</th><th scope="col">Check-out</th><th scope="col">Total</th></tr></thead>
+      <tbody>{% for b in arrivals %}<tr><td>{{ b.guest.name }}</td><td>{{ b.room }}</td><td>{{ b.check_in }}</td><td>{{ b.check_out }}</td><td>{{ b.total_display }}</td></tr>{% endfor %}</tbody>
+    </table>
+  </div>
+  {% else %}<p class="empty">No upcoming check-ins.</p>{% endif %}
+</section>

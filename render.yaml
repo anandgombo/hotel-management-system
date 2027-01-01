@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: hotel-management-system
+    runtime: python
+    plan: free
+    region: oregon
+    branch: main
+    autoDeploy: yes
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput && python manage.py migrate --noinput && python manage.py seed_demo
+    startCommand: gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --timeout 60
+    healthCheckPath: /healthz/
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.10"
+      - key: DEBUG
+        value: "False"
+      - key: ALLOWED_HOSTS
+        value: "hotel-management-system.onrender.com"
+      - key: SECRET_KEY
+        generateValue: true

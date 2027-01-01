@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · {{ app_title }}{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">{{ app_tagline }}</p>
+  <h1>{{ app_title }}</h1>
+  <p class="muted">Signed in as <strong>{{ user.get_username }}</strong>. Data below comes from the seeded demo database.</p>
+</section>
+
+<div class="stats">
+  {% for s in stats %}
+  <article class="stat"><span>{{ s.label }}</span><strong>{{ s.value }}</strong><small>{{ s.hint }}</small></article>
+  {% endfor %}
+</div>
+
+{% if extra_template %}{% include extra_template %}{% endif %}
+
+<section class="modules">
+  <h2>Modules</h2>
+  <div class="grid">
+    {% for e in nav_entities %}
+    <article class="card">
+      <h3>{{ e.plural }}</h3>
+      <p class="muted">{{ e.hint }}</p>
+      <a class="btn" href="{% url e.slug|add:'-list' %}">Open {{ e.plural }}</a>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
